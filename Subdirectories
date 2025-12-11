@@ -1,0 +1,15 @@
+In large projects, it does not make sense to include all files in the same position. In CMake we can organize our project using subdirectory.
+Remember that CMake can only see the files in its current directory, which is the one which contains the build directory (i.e. the top directory); in case we need to refer to files that are not in CMakeList.txt folder, we need to specify the absolute path. 
+With
+add_subdirectory(<folder_name>)
+we are telling CMake to go inside these subdirectories and then find another CMakeLists.txt file in the subdirectories, and thereafter run those one by one. Of course, we need to create CMakeLists.txt files in those folders too.
+At the end of the day, the add_subdirectory command in the main CMake is literally like 'substituing' portions of codes.
+Anyway, we still have the header files in the root level directory. A good practice is to include the files belonging to one particular library all in one place, so to maintaining the sharing of libraries easier.
+Moreover, inside this one directory, usually the header file are placed in the include folder, while the c++ files are placed in a src folder. Another good practice is to include the header files inside the respective C++ files using #included<"..", so that the pre-processor when reads an #include will substitute the corresponding header file content. This allows us to prevent compatibility issues in the future, like unmatching function argument.
+If the header file we want to include is not in the current folder of the source file we are considering, then we must provide the relative path in the #include directive. For example, with the previous introduced folder structures, we should write
+include".../include/addition.h"
+Anyway, the CMake command
+target_include_directories(<target> <scope> <dir1> ecc)
+takes as argument the target we are considering, the scope of propagation of the properties, and the name of directories that contain the header file. Intuitively we can use this command after having added the target. In practice, this allows us to not specify the relative root, but only the names of the header files, with the include directory. Intuitively, the scope will be mostly public, but not necessary.
+Why properties scopes are needed? Basically, if we for example link a library to a source file, its properties will be propagated at that point depending on the scope. So, if for example in the library we use the target_include_directory property to allow to not include the complete relative path, this property will holds too (if public) in any source file that will link this library.
+In general, it is finally good convention to place the header file inside a folder called as the root folder, placed inside the include folder.

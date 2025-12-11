@@ -1,0 +1,25 @@
+In general, if we are inside a folder with a main called c++ program, with
+g++ main.cpp -o name_executable
+we can compile that program and give it the executable name we want.
+Then, we can run it by terminal with 
+./name_executable
+If we define the functions in other files, and just put the functions declarations in the main file, with
+g++ main.cpp function1.cpp function2.cpp etc. -o name_executable
+the compiler will be able by itself to find the declared functions corresponding definitions in the specified files.
+Anyway, in general it is recommended to include both declaration and definition of a certain function in two corresponding header and cpp files and then include this files in the file we want to compile.
+In general, for each .cpp file, a corresponding .o compiled binary file is created.
+To be able to build the project, we need the header files to be included and the many executable to exist. In general, the header file are just needed to allow the compiler know that when a certain function is met, then it could be found on the header file; anyway, it definition it still not used. Instead, whenever in the main file there is a function defined in another executable, basically the compiler places a placeholder which tells, in compilation mode, to link that function executable to the corresponding binary and create a single big executable.
+Basically, the build systems (Make, Ninja, Ant, etc.) are software conceived to automate the source code compilation and the linking process.
+In particular, these systems allow:
+- to well manage dependencies so that, whenever we modify a single file, we do not need to link all the files from the beginning (which would be a very time consuming process)
+- to compile only the modified files and link these to the final executable, saving us a lot of compilation time.
+In general, the build system uses a build file to compile and link the source code. In the Make software, it writes a Makefile and runs that code using make build system.
+Using the command
+make
+inside the folder in which the build file is, then a project will be built, based on the rules written inside makefile (the output of this step is an executable).
+If we for example change only one source file, then the make command will only compile that modified file; everything else is linked thereafter all together.
+Anyway, the course here is make not to understand the build system, rather the meta build system CMake, which is a tool capable of writing the makefiles for us. Recapping:
+- Make uses build system files to generate executable
+- CMake is used to generate build system files.
+One could think that the meta build systems are useful only because of the savings in time costs. Actually, they are also needed because the building of C++ projects is not a standard over the platforms. For example, if we assume to have the source code and the makefile of a C++ project from a Linux machine, we cannot build that code inside a Windows Operating System. CMake solves this problem by creating the platform based system files.
+

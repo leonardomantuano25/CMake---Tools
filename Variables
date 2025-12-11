@@ -1,0 +1,20 @@
+Up to now, we have seen the commands for generating build system files. Now, we are going to use CMake in script mode.
+In general, we can see cmake commands with
+cmake --help
+With 
+cmake -P CMakeLists.txt
+we basically can launch the file as a script from the command line. Note that, in the script mode, we can use any name for the CMake file.
+The message command
+message(<mode> message_to_display) 
+we can specify a way of visualizing the message. Hence, by launching the CMakeLists.txt as a script, we will see this message from the terminal. If we use the command project in script mode we will have problems, since it is not a command supported for the script mode!
+Like other programming languages, also CMake has variables. With
+set(<variable_name> <variable_value>). In CMake, all variables are of string type. Once these variables are created, they can be reference with the command
+${variable_name}
+If we try to dereference a variable that has not still be set, then it will have an empty value. Remember that, if we forget quotes, then we will actually create a list.
+We can de-referenciate by chain different a certain variable.
+N.B.: Some times we can encounter the so called generator expressions, i.e. expressions like
+$<TARGET_FILE:library>
+This is not a dereferenced variable!
+The list command has the following structure
+list(<subcommand> <name_of_list> ... <return_variable>)
+Similarly, there are string() and file() commands.

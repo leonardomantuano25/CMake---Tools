@@ -1,0 +1,51 @@
+To install CMake
+sudo apt install cmake
+and then check its version with
+cmake --version
+To uninstall it, use
+sudo apt purge cmake
+Either, we can go cmake.org/download
+and install the binaries directly. Either we install the shell script, so we write
+chmod +x cmake...etc.sh
+and then execute
+./cmake...etc.sh
+The executable will be downloaded in a bin directory. Find the absolute path with
+pwd
+and then add the executable to the system by writing, in the .bashrc,
+EXPORT PATH=...
+We can actually install also the source.
+
+To use the CMake tool, we just need:
+- a CMakeLists.txt file, which must be THIS name!
+- any directory to store the generated build files; this directory can have any name, differently to CMakeLists.txt file.
+A common practice is to have the CMakeLists.txt file at the top of the project and the build folder inside the project folder; inside the build folder we will store the build system files.
+If we go inside the build folder, and we write
+cmake ..
+If we do this, basically we are saying that cmake is placed in the parent folder and the files will be generated in the folder we are calling the command (in this case, the build folder). The build system files created include:
+- MakeFile, which is the make tool to build te project
+- CMakeCache.txt is used by CMake for the following rounds of the build.
+To make the source code executable, we need to call (from the folder where the CMake file is, i.e. the build directory) the command
+make
+Then, we can start to modify the CMakeLists.txt file, which basically consists of consecutive executed commands, just like a script.
+The first command is
+add_executable(<Exec Name> <Source Files>)
+where exec name is the name we want to assign, while the source files are the source files we need to build the executable. Note that the naming sequence of the source file does not metter, but the name of the executable must be the first argument!
+Before this add_executable command, we can insert
+project(<name_project> VERSION 1.0.0)
+which specify the project version, and
+cmake_minimum_required(VERSION 3.0.0)
+where we specify that the script is supported by that minimum versione of CMake, so that users with lower version of CMake know that it could not work.
+If we change one source file, and we re-use make command, then we will see that only that source file is compiled, and all the object files are linked to create the final executable.
+N.B.: The only cons up to know is that add_executable lacks of some sense of hierarchy. In fact, with that syntax, we could not know (if we have not created the project) that main.cpp is actually depending on the other source files and not the opposite, for example.
+
+With CMake we can create libraries with
+add_library(<Library Name> <Source Files>)
+so to better create hierarchy in the building process. In fact, once we have create the libraries, we can use
+target_link_libraries(<executable> <lib1> <lib2>)
+to link a library to an executable. In general, libraries and executables are called targets in CMake. In general, as we have seen, targets are added by the add command which specifies the corresponding name and the source files. Targets have properties that an be found on cmake.org site.
+When we add a target, these properties are automatically set, but commands do exist to modify them.
+In general, if a target is a dependency of another target, this last one target must be built in order for the first target to be built. A target is also capable of transferring its dependencies in the dependencies chain.
+FAQ:
+- we can add two executable commands in one CMakeLists.txt file
+- we cannot have 2 targets with the same name, otherwise CMake will throw an error
+- the target files are saved in the build directory, so they are saved locally in the computer (with logical names). Remember that for example libraries can have .lib, .dll, .a, .so or prefix lib depending on the operating system.
